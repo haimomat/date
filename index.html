@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Invitation for Mia</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+  <style>
+    /* General Styles */
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fddde6, #e6e6fa, #fff5e1);
+      overflow: hidden;
+    }
+    .section {
+      display: none;
+      height: 100%;
+      width: 100%;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      animation: fadeIn 2s ease forwards;
+    }
+    .active {
+      display: flex;
+    }
+    h1 {
+      font-family: 'Pacifico', cursive;
+      font-size: 2em;
+      color: #d46a92;
+      margin-bottom: 20px;
+    }
+    button {
+      background-color: #ffb6c1;
+      border: none;
+      padding: 15px 30px;
+      font-size: 1.2em;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background-color 0.3s ease;
+    }
+    button:hover {
+      transform: scale(1.1);
+      background-color: #ffc0cb;
+    }
+    /* Dinner Options */
+    .options {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+    }
+    .option {
+      background: #fff;
+      border-radius: 15px;
+      padding: 20px;
+      width: 200px;
+      cursor: pointer;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      border: 3px solid transparent;
+    }
+    .option:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    }
+    .option.selected {
+      border-color: #ff69b4;
+      box-shadow: 0 0 20px #ffb6c1;
+      animation: glow 1s infinite alternate;
+    }
+    @keyframes glow {
+      from { box-shadow: 0 0 10px #ffb6c1; }
+      to { box-shadow: 0 0 20px #ff69b4; }
+    }
+    /* Confirmation */
+    .confirmation {
+      margin-top: 30px;
+      font-size: 1.2em;
+      color: #d46a92;
+      position: relative;
+    }
+    /* Floating hearts */
+    .heart {
+      position: absolute;
+      color: #ff69b4;
+      font-size: 20px;
+      animation: float 5s linear infinite;
+    }
+    @keyframes float {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-200px) scale(1.5); opacity: 0; }
+    }
+    /* Fade-in animation */
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    /* Responsive */
+    @media (max-width: 600px) {
+      .option {
+        width: 150px;
+        padding: 15px;
+      }
+      h1 {
+        font-size: 1.5em;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Page 1: Invitation -->
+  <div id="page1" class="section active">
+    <h1>Mia, would you like to go out with me this weekend? 🌸</h1>
+    <button id="yesBtn">Yes 💖</button>
+  </div>
+
+  <!-- Page 2: Dinner Choice -->
+  <div id="page2" class="section">
+    <h1>Where should we go for dinner, Mia? 🍽️</h1>
+    <div class="options">
+      <div class="option">Italian restaurant 🍝</div>
+      <div class="option">Sushi restaurant 🍣</div>
+      <div class="option">Korean BBQ 🥩</div>
+      <div class="option">European steakhouse 🥩🥗</div>
+      <div class="option">Street food night 🌮</div>
+    </div>
+    <div class="confirmation" id="confirmation"></div>
+  </div>
+
+  <script>
+    // Handle page transition
+    const yesBtn = document.getElementById('yesBtn');
+    const page1 = document.getElementById('page1');
+    const page2 = document.getElementById('page2');
+    const confirmation = document.getElementById('confirmation');
+
+    yesBtn.addEventListener('click', () => {
+      page1.classList.remove('active');
+      page2.classList.add('active');
+      // Optional sound effect
+      const audio = new Audio('https://www.soundjay.com/buttons/sounds/button-3.mp3');
+      audio.play();
+    });
+
+    // Handle dinner option selection
+    const options = document.querySelectorAll('.option');
+    options.forEach(option => {
+      option.addEventListener('click', () => {
+        options.forEach(o => o.classList.remove('selected'));
+        option.classList.add('selected');
+        confirmation.innerHTML = "Yay! Screenshot this and send it to me 💌<br>Can’t wait to see you.";
+        createHearts();
+      });
+    });
+
+    // Floating hearts animation
+    function createHearts() {
+      for (let i = 0; i < 10; i++) {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '💖';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.top = (confirmation.offsetTop + 50) + 'px';
+        heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => {
+          heart.remove();
+        }, 5000);
+      }
+    }
+  </script>
+</body>
+</html>
